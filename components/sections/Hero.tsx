@@ -1,3 +1,4 @@
+import { FileText, MessageCircle } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { quoteHref, siteConfig } from "@/lib/site";
 
@@ -26,8 +27,10 @@ export function Hero() {
 
         <div className="self-end md:w-104 lg:mr-[8%]">
           <p className="text-base leading-relaxed text-slate-300">
-            A SaaS platform from DevFlowX — experience-led strategy, lean engineering and safe AI automation to get
-            your product live.
+            We create attractive, easy-to-use websites that bring you more customers.
+          </p>
+          <p className="mt-3 text-sm text-slate-400">
+            Billing software and SaaS platforms, built by DevFlowX.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <ButtonLink href={siteConfig.bookingUrl} size="lg">
@@ -37,13 +40,46 @@ export function Hero() {
               See Our Work
             </ButtonLink>
           </div>
-          <p className="mt-5 text-sm text-slate-500">
-            Or{" "}
-            <a href={quoteHref} className="text-brand-electric underline-offset-4 hover:underline">
-              get a project quote
-            </a>
-            .
-          </p>
+          <div className="mt-8 border-t border-white/10 pt-6">
+            <p className="text-xs font-medium uppercase tracking-widest text-slate-400">Or reach us directly</p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <a
+                href={siteConfig.formUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-h-14 items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white backdrop-blur transition-colors hover:border-white/30 hover:bg-white/10"
+              >
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-blue/20 text-brand-electric">
+                  <FileText aria-hidden className="size-4" />
+                </span>
+                <span className="text-sm leading-tight">
+                  <span className="block font-medium">Quick form</span>
+                  <span className="block text-xs text-slate-400">Share your project details</span>
+                </span>
+              </a>
+              <a
+                href={siteConfig.whatsapp.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-h-14 items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white backdrop-blur transition-colors hover:border-white/30 hover:bg-white/10"
+              >
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+                  <MessageCircle aria-hidden className="size-4" />
+                </span>
+                <span className="text-sm leading-tight">
+                  <span className="block font-medium">WhatsApp</span>
+                  <span className="block text-xs text-slate-400">{siteConfig.whatsapp.display}</span>
+                </span>
+              </a>
+            </div>
+            <p className="mt-4 text-sm text-slate-400">
+              Or{" "}
+              <a href={quoteHref} className="text-brand-electric underline-offset-4 hover:underline">
+                get a project quote
+              </a>
+              .
+            </p>
+          </div>
         </div>
       </div>
     </section>

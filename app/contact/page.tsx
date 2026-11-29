@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { CalendarCheck, Clock, Mail, MapPin } from "lucide-react";
+import { CalendarCheck, Clock, Mail, MapPin, MessageCircle } from "lucide-react";
 import { CalendlyEmbed } from "@/components/ui/CalendlyEmbed";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHero } from "@/components/sections/PageHero";
@@ -43,6 +43,27 @@ export default function ContactPage() {
               <ButtonLink href={siteConfig.bookingUrl} className="mt-5" arrow>
                 Book a Consultation
               </ButtonLink>
+              <a
+                href={siteConfig.formUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 block text-sm text-brand-electric hover:text-white"
+              >
+                Or fill our quick form
+              </a>
+            </div>
+            <div className="surface rounded-3xl p-7">
+              <MessageCircle aria-hidden className="size-7 text-brand-lilac" />
+              <h2 className="mt-4 font-display text-2xl text-white">WhatsApp us</h2>
+              <p className="mt-2 text-muted">Message or call us for a quick answer.</p>
+              <a
+                href={siteConfig.whatsapp.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-block text-brand-electric hover:text-white"
+              >
+                {siteConfig.whatsapp.display}
+              </a>
             </div>
             {siteConfig.contactEmail && (
               <div className="surface rounded-3xl p-7">

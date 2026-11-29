@@ -27,6 +27,27 @@ export function ConsultationCTA({
               Get a Project Quote
             </ButtonLink>
           </div>
+          <p className="mt-6 text-sm text-slate-400">
+            Prefer not to book a call?{" "}
+            <a
+              href={siteConfig.formUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand-electric underline-offset-4 hover:underline"
+            >
+              Fill our quick form
+            </a>
+            {" or "}
+            <a
+              href={siteConfig.whatsapp.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand-electric underline-offset-4 hover:underline"
+            >
+              message us on WhatsApp
+            </a>
+            .
+          </p>
         </div>
       </Container>
     </section>

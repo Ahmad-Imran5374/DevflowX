@@ -37,6 +37,16 @@ export const siteConfig = {
     lines: ["Unit 1, 56 Chesterwood Crescent", "Brampton, ON L6Y 0Z4", "Canada"],
     mapUrl: "https://www.google.com/maps/search/?api=1&query=56+Chesterwood+Crescent+Brampton+ON+L6Y+0Z4",
   },
+  /** Google Form where prospects can leave their project details. */
+  formUrl:
+    process.env.NEXT_PUBLIC_FORM_URL ??
+    "https://docs.google.com/forms/d/e/1FAIpQLSeFIeZ9AdhQZgp1sPPkhjOrQqFqEttm-LK6BrWVpv8DajS0Tg/viewform",
+  /** WhatsApp / phone number shown on the contact page and footer. */
+  whatsapp: {
+    display: "+1 (437) 351-1527",
+    tel: "+14373511527",
+    url: "https://wa.me/14373511527",
+  },
   social: {
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",
     github: process.env.NEXT_PUBLIC_GITHUB_URL ?? "",

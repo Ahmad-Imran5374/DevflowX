@@ -64,6 +64,7 @@ const structuredData = [
     logo: `${siteConfig.url}/devflowx-app-512.png`,
     image: `${siteConfig.url}/opengraph-image`,
     ...(siteConfig.contactEmail ? { email: siteConfig.contactEmail } : {}),
+    telephone: siteConfig.whatsapp.tel,
     address: {
       "@type": "PostalAddress",
       streetAddress: "Unit 1, 56 Chesterwood Crescent",

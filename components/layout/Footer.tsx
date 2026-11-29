@@ -22,8 +22,16 @@ export function Footer() {
               ))}
             </a>
           </address>
+          <a
+            href={siteConfig.whatsapp.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 block text-sm text-brand-electric hover:text-white"
+          >
+            WhatsApp: {siteConfig.whatsapp.display}
+          </a>
           {contactEmail && (
-            <a href={`mailto:${contactEmail}`} className="mt-5 inline-block text-sm text-brand-electric hover:text-white">
+            <a href={`mailto:${contactEmail}`} className="mt-2 inline-block text-sm text-brand-electric hover:text-white">
               {contactEmail}
             </a>
           )}
