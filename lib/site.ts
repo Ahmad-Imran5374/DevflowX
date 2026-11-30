@@ -27,7 +27,11 @@ export const siteConfig = {
     "Brampton Ontario software company",
     "Canada software development",
   ],
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  // Canonical origin is https://www.devflowx.com (apex redirects to www). Production falls back to it if the env var is unset.
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.NODE_ENV === "production" ? "https://www.devflowx.com" : "http://localhost:3000")
+  ).replace(/\/$/, ""),
   /** Calendly / Cal.com / any scheduling URL. Falls back to the contact form. */
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "/contact?intent=consultation",
   /** Optional public email shown in the footer/contact page. Leave unset to hide. */

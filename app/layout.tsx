@@ -30,7 +30,6 @@ export const metadata: Metadata = {
     locale: "en_CA",
     title: siteConfig.seoTitle,
     description: siteConfig.description,
-    url: "/",
   },
   twitter: {
     card: "summary_large_image",
