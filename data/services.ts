@@ -29,29 +29,121 @@ const standardProcess = (build: string): ProcessStep[] => [
 
 export const services: Service[] = [
   {
-    slug: "saas-development",
-    title: "SaaS Development",
-    shortTitle: "SaaS",
+    slug: "website-design-development",
+    title: "Website Design & Development",
+    shortTitle: "Websites",
     summary:
-      "Multi-tenant, subscription-ready products designed to scale from first customer to thousands.",
+      "Fast, professional websites that explain what you do, build trust with new customers and turn visitors into enquiries.",
     seoDescription:
-      "SaaS development: multi-tenant architecture, billing, onboarding and admin tooling built by DevFlowX for startups and growing businesses.",
-    icon: "layers",
+      "Website design and development for business websites, landing pages, corporate sites and custom web applications. Fast, mobile-friendly and SEO-ready, by DevFlowX.",
+    icon: "app-window",
     problems: [
-      "An idea that needs to become a reliable, billable product quickly.",
-      "An MVP that can't safely serve more than a handful of customers.",
-      "Tenant data isolation, roles and permissions that were bolted on too late.",
-      "Billing, onboarding and admin workflows that eat engineering time.",
+      "A website that looks dated or doesn't explain clearly what you offer.",
+      "Visitors who land on the page but never get in touch.",
+      "A slow or broken mobile experience that costs you customers.",
+      "A site that is hard to update without calling a developer.",
     ],
     deliverables: [
-      "Multi-tenant architecture with tenant-isolated data",
-      "Authentication, roles and permissions",
-      "Subscription billing and payment integrations",
-      "Customer dashboards and admin tooling",
-      "Background job pipelines with retries",
+      "Business websites and corporate websites",
+      "High-converting landing pages for campaigns",
+      "Custom web applications and customer portals",
+      "Mobile-first, accessible design",
+      "Contact forms, booking and analytics set up",
+      "Hosting, SSL and launch support",
+    ],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
+    process: standardProcess(
+      "Component-driven pages built and reviewed with you in short cycles, so nothing at launch is a surprise.",
+    ),
+    faqs: [
+      {
+        question: "How long does a business website take?",
+        answer:
+          "It depends on size and content. After a short discovery we give you a phased plan with a realistic timeline.",
+      },
+      {
+        question: "Will my website show up on Google?",
+        answer:
+          "We build with search in mind: fast pages, clean structure, proper metadata and mobile-friendly layouts. Rankings also depend on content and competition, so we never promise a position.",
+      },
+      {
+        question: "Can I update the content myself?",
+        answer:
+          "Yes. We agree how you want to manage content up front and set that up, or we can handle updates for you.",
+      },
+    ],
+    projectSlugs: ["kultur-tonight", "wyszukaj-dane", "dzbnb", "sudduth-reality"],
+  },
+  {
+    slug: "ecommerce-solutions",
+    title: "E-commerce Solutions",
+    shortTitle: "E-commerce",
+    summary:
+      "Online stores that are easy to shop, simple to manage and ready to take payments from customers anywhere.",
+    seoDescription:
+      "E-commerce website development: online stores, smooth shopping experiences and secure payment gateway integration, built by DevFlowX.",
+    icon: "shopping-cart",
+    problems: [
+      "Customers abandoning checkout because it is slow or confusing.",
+      "Stock and orders managed across spreadsheets and messages.",
+      "Payment options that don't match what your customers expect.",
+      "A store that doesn't work well on phones.",
+    ],
+    deliverables: [
+      "Custom online stores and product catalogues",
+      "Smooth cart and checkout experience",
+      "Payment gateway integration",
+      "Live order and inventory updates",
+      "Admin tools to manage products and orders",
+      "Search-friendly product pages",
+    ],
+    technologies: ["Next.js", "Node.js", "Stripe", "Lemon Squeezy", "Socket.io", "Cloudflare R2", "PostgreSQL"],
+    process: standardProcess(
+      "Catalogue, checkout and payments are built and tested end to end before launch.",
+    ),
+    faqs: [
+      {
+        question: "Which payment providers can you integrate?",
+        answer:
+          "We have integrated Stripe and Lemon Squeezy, and can add cash-on-delivery or other methods depending on your market.",
+      },
+      {
+        question: "Can you manage stock across more than one location?",
+        answer:
+          "Yes. Our Joryka platform, for example, handles multi-warehouse inventory with point of sale and invoicing.",
+      },
+      {
+        question: "Can you improve an existing store?",
+        answer:
+          "Usually. We review it first, then agree whether to improve what exists or rebuild the parts holding you back.",
+      },
+    ],
+    projectSlugs: ["zavaro", "joryka"],
+  },
+  {
+    slug: "custom-software-development",
+    title: "Custom Software Development",
+    shortTitle: "Custom Software",
+    summary:
+      "Business management systems, SaaS products and dashboards built around how your company actually works.",
+    seoDescription:
+      "Custom software development: business management systems, SaaS applications, dashboards, APIs and integrations built by DevFlowX.",
+    icon: "code-xml",
+    problems: [
+      "Off-the-shelf tools that don't fit how your business works.",
+      "Spreadsheets and email threads acting as critical systems.",
+      "An idea that needs to become a reliable, billable product.",
+      "Systems that don't talk to each other.",
+    ],
+    deliverables: [
+      "Business management systems and internal tools",
+      "SaaS applications with subscriptions and roles",
+      "Custom dashboards and reporting",
+      "API development and third-party integrations",
+      "Background jobs, queues and notifications",
       "Documentation and a clean hand-off",
     ],
-    technologies: ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "Prisma", "Redis", "BullMQ", "Stripe"],
+    technologies: ["TypeScript", "React", "Next.js", "Node.js", "Nest.js", "PostgreSQL", "Prisma", "Redis", "Docker"],
     process: standardProcess(
       "Iterative delivery in short cycles with working software you can review at every step.",
     ),
@@ -59,250 +151,110 @@ export const services: Service[] = [
       {
         question: "Can you take an existing MVP and make it production-ready?",
         answer:
-          "Yes. We start with a technical review of the codebase, data model and infrastructure, then agree a prioritised plan covering security, reliability and scalability.",
+          "Yes. We start with a technical review of the code, data and infrastructure, then agree a prioritised plan.",
       },
       {
-        question: "How do you handle multiple customers on one platform?",
+        question: "Can you integrate with the tools we already use?",
         answer:
-          "We design tenant isolation into the data model and every query path from day one, so one customer can never see another's data.",
+          "Usually. We routinely build against third-party REST APIs and webhooks, including Stripe, Calendly and CRM platforms.",
       },
       {
-        question: "Which payment providers do you work with?",
-        answer:
-          "We have integrated Stripe and Lemon Squeezy, including webhook handling for reliable payment events.",
+        question: "Who owns the code?",
+        answer: "Ownership terms are agreed in the contract before work begins.",
       },
     ],
-    projectSlugs: ["codexa", "smarthire", "genetic-wellness-platform"],
+    projectSlugs: ["joryka", "codexa", "genetic-wellness-platform", "dentment"],
   },
   {
-    slug: "web-application-development",
-    title: "Web Application Development",
-    shortTitle: "Web Apps",
+    slug: "ai-business-automation",
+    title: "AI & Business Automation",
+    shortTitle: "AI & Automation",
     summary:
-      "Fast, accessible, SEO-friendly web applications — from customer portals to high-traffic platforms.",
+      "Practical AI and automated workflows that remove repetitive work, with people kept in control of important decisions.",
     seoDescription:
-      "Web application development with Next.js, React and Node.js: performant, accessible and built to handle real traffic. By DevFlowX.",
-    icon: "app-window",
-    problems: [
-      "A slow or fragile web app that frustrates users and hurts conversion.",
-      "High-traffic moments, such as timed releases, that overwhelm the system.",
-      "Content that needs real-time updates or multiple languages.",
-      "Search over large, complex datasets that must feel instant.",
-    ],
-    deliverables: [
-      "Responsive, accessible front end",
-      "Server-side rendering for SEO where it matters",
-      "Real-time features (live orders, inventory, availability)",
-      "Internationalisation and localisation",
-      "Search, filtering and reporting",
-      "Deployment, SSL and monitoring",
-    ],
-    technologies: ["Next.js", "React", "Tailwind CSS", "Node.js", "Socket.io", "PostgreSQL", "MongoDB", "i18next"],
-    process: standardProcess(
-      "Component-driven front end paired with a tested API, shipped incrementally behind review.",
-    ),
-    faqs: [
-      {
-        question: "Do you build multilingual applications?",
-        answer:
-          "Yes. We have delivered English/German/French and Polish experiences, including real-time translation and full localisation.",
-      },
-      {
-        question: "Can you handle traffic spikes?",
-        answer:
-          "We design booking and checkout paths for concurrency up front, and load-test critical flows before launch.",
-      },
-      {
-        question: "Will the site be SEO-friendly?",
-        answer:
-          "Yes. We use server rendering, semantic markup, structured metadata and performance budgets as standard.",
-      },
-    ],
-    projectSlugs: ["kultur-tonight", "wyszukaj-dane", "zavaro", "dzbnb"],
-  },
-  {
-    slug: "ai-integration-llm-development",
-    title: "AI Integration & LLM Development",
-    shortTitle: "AI & LLM",
-    summary:
-      "Practical, safe AI features — from document parsing to decision engines and chat assistants — wired into your product.",
-    seoDescription:
-      "AI integration and LLM development: structured outputs, RAG, AI agents and human-in-the-loop automation by DevFlowX.",
+      "AI integration and business automation: LLM integrations, workflow automation and intelligent business processes by DevFlowX.",
     icon: "brain-circuit",
     problems: [
-      "Manual, repetitive work that language models can do reliably with oversight.",
-      "AI prototypes that never make it into a real product.",
-      "Unstructured documents (PDFs, resumes, emails) that need to become clean data.",
-      "Worry about runaway automation, cost or unsafe outputs.",
+      "Teams copying data between tools by hand.",
+      "Follow-ups and notifications that depend on someone remembering.",
+      "Documents like PDFs, resumes and emails that need to become clean data.",
+      "Worry about unsafe outputs or runaway AI costs.",
     ],
     deliverables: [
-      "LLM integration with structured (JSON) outputs",
-      "Document parsing and extraction pipelines",
-      "Retrieval-augmented generation (RAG) over your data",
-      "Conversational assistants with context",
-      "Human-in-the-loop approvals and kill-switch controls",
-      "Queued AI jobs with retries and cost controls",
+      "Workflow automation across CRM, payments and email",
+      "LLM integrations with structured outputs",
+      "Document parsing and data extraction",
+      "AI assistants and chat experiences",
+      "Human approval steps and kill-switch controls",
+      "Alerts and retries so failures never go unnoticed",
     ],
-    technologies: ["OpenAI API", "OpenRouter", "DeepSeek", "RAG", "Vector databases", "Vapi", "TypeScript", "BullMQ"],
+    technologies: ["OpenAI API", "OpenRouter", "DeepSeek", "RAG", "Webhooks", "GoHighLevel", "BullMQ", "TypeScript"],
     process: standardProcess(
-      "Prompt, evaluation and integration work in tight loops, with guardrails and review steps built in.",
+      "One workflow at a time: built, verified against real data, then expanded.",
     ),
     faqs: [
       {
-        question: "Which models and providers do you work with?",
+        question: "Where should we start with AI or automation?",
         answer:
-          "We have built with OpenAI, DeepSeek and OpenRouter, and design integrations so the model can be swapped as the landscape changes.",
+          "With the single most repetitive, highest-volume task. We map it, automate it, measure it and then expand.",
       },
       {
         question: "How do you keep AI automation safe?",
         answer:
-          "We use human-in-the-loop approvals, kill switches, structured outputs and audit trails so automation stays controllable.",
+          "We use human approvals, structured outputs, audit trails and kill switches so automation stays controllable.",
       },
       {
         question: "Can AI be added to our existing product?",
         answer:
-          "Usually, yes. We scope a narrow, high-value feature first, integrate it behind a flag and measure it before expanding.",
+          "Usually. We scope one narrow, high-value feature, integrate it behind a flag and measure it before going further.",
       },
     ],
-    projectSlugs: ["codexa", "smarthire", "ai-coach-chatbot"],
+    projectSlugs: ["codexa", "smarthire", "ai-coach-chatbot", "genetic-wellness-platform"],
   },
   {
-    slug: "business-process-automation",
-    title: "Business Process Automation",
-    shortTitle: "Automation",
+    slug: "digital-growth-seo",
+    title: "Digital Growth & SEO",
+    shortTitle: "Growth & SEO",
     summary:
-      "Replace manual hand-offs with reliable workflows across your CRM, payments, email and internal tools.",
+      "Technical SEO and performance work that helps the right customers find your business online.",
     seoDescription:
-      "Business process automation: CRM workflows, webhooks, background jobs and integrations that remove manual work. By DevFlowX.",
-    icon: "workflow",
+      "Technical SEO, website performance optimization and online visibility improvements for businesses, by DevFlowX.",
+    icon: "trending-up",
     problems: [
-      "Teams copying data between tools by hand.",
-      "Follow-ups and notifications that depend on someone remembering.",
-      "Disconnected systems with no single source of truth.",
-      "Automations that break silently and nobody notices.",
+      "A website that search engines struggle to understand.",
+      "Slow pages that frustrate visitors and hurt search performance.",
+      "Missing or duplicated titles, descriptions and structured data.",
+      "No clear view of where visitors come from or drop off.",
     ],
     deliverables: [
-      "Workflow mapping and automation plan",
-      "CRM integrations and automated engagement flows",
-      "Webhook and event-driven pipelines",
-      "Scheduled and queued background jobs",
-      "Error handling, alerts and retries",
-      "Runbooks so your team can operate it",
+      "Technical SEO audit and fixes",
+      "Metadata, structured data and sitemaps",
+      "Core Web Vitals and speed optimization",
+      "Content structure and internal linking",
+      "Analytics and Search Console setup",
+      "A prioritised improvement roadmap",
     ],
-    technologies: ["GoHighLevel", "Webhooks", "Node.js", "Redis", "BullMQ", "Stripe", "Calendly", "Smartlead"],
+    technologies: ["Next.js", "Structured data", "Core Web Vitals", "Google Search Console", "Analytics"],
     process: standardProcess(
-      "Workflows are automated one at a time, each verified against real data before the next.",
+      "We audit first, fix the highest-impact issues, then measure before recommending more.",
     ),
     faqs: [
       {
-        question: "Which tools can you integrate?",
+        question: "Can you guarantee first-page rankings?",
         answer:
-          "We have worked with GoHighLevel, Stripe, Calendly, Apollo, Smartlead and Unipile, and routinely build against third-party REST APIs and webhooks.",
+          "No honest agency can. We fix what is within our control, such as speed, structure and clarity, and report on real results.",
       },
       {
-        question: "What happens when an automation fails?",
-        answer:
-          "Jobs are queued with retries and alerting, so failures are visible and recoverable rather than silent.",
+        question: "Do you work on sites you didn't build?",
+        answer: "Yes. We start with an audit of the current site and agree a plan from there.",
       },
       {
-        question: "Where should we start?",
+        question: "How soon will we see results?",
         answer:
-          "With the single most repetitive, highest-volume workflow. We map it, automate it, measure it and then expand.",
+          "Technical fixes can help quickly, but search visibility generally builds over months and depends on competition.",
       },
     ],
-    projectSlugs: ["genetic-wellness-platform", "codexa"],
-  },
-  {
-    slug: "backend-api-development",
-    title: "Backend & API Development",
-    shortTitle: "Backend & APIs",
-    summary:
-      "Secure, well-structured backends and APIs that other systems and front ends can depend on.",
-    seoDescription:
-      "Backend and API development with Node.js, TypeScript, PostgreSQL and Prisma: secure REST APIs, webhooks and background jobs by DevFlowX.",
-    icon: "server",
-    problems: [
-      "A tangled backend that slows every new feature.",
-      "Slow queries and endpoints as data grows.",
-      "Third-party integrations that are brittle or insecure.",
-      "No clear separation of concerns, making testing painful.",
-    ],
-    deliverables: [
-      "Layered REST API design and implementation",
-      "Relational data modelling and migrations",
-      "Authentication and authorisation (JWT, OAuth)",
-      "Webhook consumers and third-party integrations",
-      "Query and performance optimisation",
-      "API documentation and tests",
-    ],
-    technologies: ["Node.js", "Express", "Nest.js", "TypeScript", "PostgreSQL", "MySQL", "Prisma", "Redis", "Docker"],
-    process: standardProcess(
-      "API-first delivery: contracts agreed up front, then implemented, tested and documented endpoint by endpoint.",
-    ),
-    faqs: [
-      {
-        question: "Which backend frameworks do you use?",
-        answer:
-          "Primarily Node.js with Express or Nest.js in TypeScript, with PostgreSQL/MySQL and Prisma or Sequelize.",
-      },
-      {
-        question: "Can you improve an existing API's performance?",
-        answer:
-          "Yes. We profile, fix the slow queries and hot paths, and add the indexing and caching that the data actually needs.",
-      },
-      {
-        question: "How is API security handled?",
-        answer:
-          "Authentication, authorisation, input validation, rate limiting and secret management are part of the baseline, not an add-on.",
-      },
-    ],
-    projectSlugs: ["codexa", "genetic-wellness-platform", "dzbnb", "sudduth-reality"],
-  },
-  {
-    slug: "custom-software-development",
-    title: "Custom Software Development",
-    shortTitle: "Custom Software",
-    summary:
-      "Tailor-made platforms for the problems off-the-shelf tools can't solve.",
-    seoDescription:
-      "Custom software development: bespoke platforms, marketplaces and internal tools built around your workflow by DevFlowX.",
-    icon: "code-xml",
-    problems: [
-      "Off-the-shelf tools that don't fit how your business actually works.",
-      "Spreadsheets and email threads acting as critical systems.",
-      "A unique idea that needs a bespoke data model and workflow.",
-      "Legacy applications that need to be extended safely.",
-    ],
-    deliverables: [
-      "Requirements and domain modelling",
-      "Bespoke web platforms and internal tools",
-      "Marketplaces, booking and listing platforms",
-      "Role-based access for different user types",
-      "Integration with your existing systems",
-      "Maintainable, documented code",
-    ],
-    technologies: ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "MongoDB", "AWS S3", "Docker"],
-    process: standardProcess(
-      "Close collaboration with your team, reviewing working builds frequently so the product converges on the real need.",
-    ),
-    faqs: [
-      {
-        question: "Can you work inside a large existing codebase?",
-        answer:
-          "Yes. Our engineers have maintained and extended enterprise codebases of 600,000+ lines across several industries.",
-      },
-      {
-        question: "How do you price custom projects?",
-        answer:
-          "After discovery we provide a scoped proposal. Share your goals through the quote form and we will respond with next steps.",
-      },
-      {
-        question: "Who owns the code?",
-        answer:
-          "Ownership terms are agreed in the contract before work begins.",
-      },
-    ],
-    projectSlugs: ["dzbnb", "sudduth-reality", "dentment", "kultur-tonight"],
+    projectSlugs: ["zavaro", "wyszukaj-dane"],
   },
 ];
 

@@ -10,8 +10,8 @@ import { services } from "@/data/services";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Request a project quote or book a consultation with DevFlowX. Tell us about your project and we will reply by email.",
+  title: "Contact DevFlowX: Start Your Project",
+  description: "Tell DevFlowX about your business requirements or book a free consultation for a website, software or automation project.",
   alternates: { canonical: "/contact" },
 };
 

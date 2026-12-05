@@ -5,25 +5,21 @@
  */
 export const siteConfig = {
   name: "DevFlowX",
-  tagline: "Software, AI and automation, engineered for outcomes.",
+  tagline: "Build Smarter. Grow Faster.",
   description:
-    "DevFlowX is a software development studio building SaaS products, web applications, AI integrations, automation and APIs — user-first and outcome-driven.",
+    "We design and develop high-performing websites, custom software and digital solutions that help businesses establish their online presence, streamline operations and grow with confidence.",
   /** Default <title> for the home page and social cards (keyword-rich, under ~60 chars). */
-  seoTitle: "DevFlowX | AI Automation, Web & Software Development Company",
+  seoTitle: "DevFlowX | Web Development, Software & Digital Growth Agency",
   keywords: [
     "DevFlowX",
-    "AI automation services",
-    "AI automation agency",
-    "business process automation",
-    "AI integration",
-    "LLM development",
+    "web development agency",
+    "website design and development",
     "custom software development",
-    "web development company",
-    "website development services",
-    "web application development",
+    "e-commerce development",
+    "business automation",
+    "AI integration services",
+    "technical SEO",
     "SaaS development",
-    "API development",
-    "software development studio",
     "Brampton Ontario software company",
     "Canada software development",
   ],
@@ -60,11 +56,16 @@ export const siteConfig = {
 export const quoteHref = "/contact?intent=quote";
 
 export const mainNav = [
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Portfolio", href: "/portfolio" },
+  { label: "Our Work", href: "/portfolio" },
   { label: "About", href: "/about" },
-  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
+] as const;
+
+export const footerNav = [
+  { label: "Home", href: "/" },
+  ...mainNav,
+  { label: "Case Studies", href: "/case-studies" },
+  { label: "Blog", href: "/blog" },
 ] as const;
 
 export function isExternal(href: string) {

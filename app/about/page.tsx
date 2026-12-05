@@ -9,7 +9,7 @@ import { aboutValues, expertise } from "@/data/content";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "DevFlowX is a software studio focused on user-first, outcome-driven products, with deep expertise in AI, SaaS and automation.",
+  description: "DevFlowX is a digital agency building websites, custom software and automation for businesses in North America, the UK and Europe.",
   alternates: { canonical: "/about" },
 };
 
@@ -24,10 +24,10 @@ export default function AboutPage() {
         eyebrow="About DevFlowX"
         title={
           <>
-            Engineers who care about <span className="text-gradient">outcomes</span>
+            A digital partner that cares about <span className="text-gradient">your outcomes</span>
           </>
         }
-        description="DevFlowX is a software studio that designs and builds SaaS products, web applications, AI features and automation for businesses that want to move fast without cutting corners."
+        description="DevFlowX designs and builds websites, custom software and digital solutions for small businesses, startups and established companies that want to grow online without cutting corners."
       />
 
       <section aria-labelledby="mission-title" className="py-16">
@@ -39,16 +39,16 @@ export default function AboutPage() {
             <Target aria-hidden className="size-7 text-brand-electric" />
             <h3 className="mt-5 font-display text-2xl text-white">Our mission</h3>
             <p className="mt-3 leading-relaxed text-muted">
-              To turn business ideas into dependable software, combining product thinking, solid engineering and safe
-              AI so every release creates real value for the people who use it.
+              To help businesses grow with reliable digital solutions, combining clear thinking, solid engineering and
+              practical technology so every release creates real value.
             </p>
           </div>
           <div className="surface rounded-3xl p-8">
             <Telescope aria-hidden className="size-7 text-brand-lilac" />
             <h3 className="mt-5 font-display text-2xl text-white">Our vision</h3>
             <p className="mt-3 leading-relaxed text-muted">
-              A world where every growing business can use well-built, intelligent software without enterprise-sized
-              budgets or complexity.
+              A world where every growing business can use well-built digital tools without enterprise-sized budgets or
+              complexity.
             </p>
           </div>
         </Container>

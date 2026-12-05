@@ -12,10 +12,10 @@ export function ServicesOverview() {
           eyebrow="What we do"
           title={
             <span id="services-title">
-              Six ways we turn <span className="text-gradient">ideas into products</span>
+              Everything your business needs to <span className="text-gradient">grow online</span>
             </span>
           }
-          description="Focused capabilities that work on their own or together, from first prototype to a platform that scales."
+          description="Five focused services that work on their own or together, explained in plain language and built around your goals."
         />
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (

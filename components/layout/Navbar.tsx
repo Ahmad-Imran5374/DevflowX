@@ -52,6 +52,11 @@ export function Navbar({ services }: { services: NavService[] }) {
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
+          <li>
+            <Link href="/" className={`rounded-full px-3 py-2 text-sm transition-colors hover:text-white ${pathname === "/" ? "text-white" : "text-slate-300"}`}>
+              Home
+            </Link>
+          </li>
           <li className="group relative">
             <Link href="/services" className={`${linkCls("/services")} inline-flex items-center gap-1`}>
               Services
@@ -104,7 +109,10 @@ export function Navbar({ services }: { services: NavService[] }) {
           id="mobile-menu"
           className="mx-auto mt-3 max-h-[calc(100dvh-6.5rem)] max-w-6xl overflow-y-auto rounded-3xl border border-white/10 bg-navy-900/95 p-4 shadow-2xl backdrop-blur-xl lg:hidden"
         >
-          <p className="px-3 pb-2 pt-1 text-xs font-medium uppercase tracking-widest text-slate-500">Services</p>
+          <Link href="/" className="block rounded-xl px-3 py-3 text-slate-200 hover:bg-white/5">
+            Home
+          </Link>
+          <p className="px-3 pb-2 pt-3 text-xs font-medium uppercase tracking-widest text-slate-500">Services</p>
           <ul>
             {services.map((s) => (
               <li key={s.slug}>
@@ -129,7 +137,7 @@ export function Navbar({ services }: { services: NavService[] }) {
               Book a Consultation
             </ButtonLink>
             <ButtonLink href="/contact?intent=quote" variant="secondary" size="lg" className="w-full">
-              Get a Project Quote
+              Start Your Project
             </ButtonLink>
           </div>
         </div>

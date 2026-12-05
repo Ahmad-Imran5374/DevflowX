@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "DevFlowX: Software, AI and automation studio";
+export const alt = "DevFlowX: Websites, software and digital growth solutions";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -24,10 +24,10 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 76, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2 }}>
-            Software, AI & automation,
+            Websites, software & digital
           </div>
           <div style={{ fontSize: 76, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2, color: "#5b8cff" }}>
-            engineered for outcomes.
+            growth solutions.
           </div>
         </div>
       </div>

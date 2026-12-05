@@ -5,8 +5,8 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Selected SaaS, AI, web, e-commerce and healthcare projects designed and built by DevFlowX.",
+  title: "Our Work",
+  description: "Selected websites, e-commerce, SaaS and AI projects designed and built by DevFlowX.",
   alternates: { canonical: "/portfolio" },
 };
 
@@ -14,8 +14,8 @@ export default function PortfolioPage() {
   return (
     <>
       <PageHero
-        eyebrow="Portfolio"
-        title="Projects"
+        eyebrow="Our Work"
+        title="Selected projects"
         description="A selection of products we have built across AI, SaaS, web and e-commerce. Filter by category to explore."
       />
       <section className="pb-12">

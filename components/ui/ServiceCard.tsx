@@ -14,9 +14,17 @@ export function ServiceCard({ service }: { service: Service }) {
           {service.title}
         </Link>
       </h3>
-      <p className="mt-3 flex-1 leading-relaxed text-muted">{service.summary}</p>
+      <p className="mt-3 leading-relaxed text-muted">{service.summary}</p>
+      <ul className="mt-4 flex-1 space-y-1.5 text-sm text-slate-400">
+        {service.deliverables.slice(0, 3).map((d) => (
+          <li key={d} className="flex gap-2">
+            <span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-brand-electric" />
+            {d}
+          </li>
+        ))}
+      </ul>
       <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-brand-electric">
-        Learn more
+        Explore this service
         <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
       </span>
     </article>

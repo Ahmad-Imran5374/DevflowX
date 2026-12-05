@@ -12,12 +12,12 @@ export function FeaturedProjects() {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow="Featured projects"
+            eyebrow="Our work"
             title={<span id="projects-title">Selected work</span>}
-            description="Products we have designed, built and shipped across AI, SaaS, e-commerce and healthcare."
+            description="Real products we have designed, built and shipped for businesses."
           />
           <ButtonLink href="/portfolio" variant="secondary" arrow>
-            View all projects
+            View all work
           </ButtonLink>
         </div>
         <ul className="mt-14 grid gap-5 md:grid-cols-2">

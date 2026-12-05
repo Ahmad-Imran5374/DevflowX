@@ -53,7 +53,7 @@ async function ServicePageContent({ params }: { params: PageProps<"/services/[sl
           Book a Consultation
         </ButtonLink>
         <ButtonLink href={`/contact?intent=quote&service=${service.slug}`} variant="secondary" size="lg">
-          Get a Project Quote
+          Start Your Project
         </ButtonLink>
       </PageHero>
 

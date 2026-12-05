@@ -11,8 +11,8 @@ export function WhyChoose() {
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading
             eyebrow="Why DevFlowX"
-            title={<span id="why-title">A partner that builds like an owner</span>}
-            description="We combine product judgement with senior engineering, so you get software that works for users and for the business."
+            title={<span id="why-title">A digital partner focused on your results</span>}
+            description="Clear communication, tailored solutions and technology chosen to serve your business."
           />
         </div>
         <ul className="grid gap-5 sm:grid-cols-2">

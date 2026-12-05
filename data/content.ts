@@ -1,119 +1,45 @@
 import type { FAQ, ProcessStep, Testimonial } from "@/types";
 
 export const processPhases: {
-  duration: string;
+  step: string;
   title: string;
   description: string;
-  tags: { label: string; highlight?: boolean }[];
 }[] = [
-  {
-    duration: "PHASE 01",
-    title: "Discovery & Strategy",
-    description: "Understand users, goals and constraints before committing to a build.",
-    tags: [
-      { label: "Stakeholder interviews" },
-      { label: "Goals definition", highlight: true },
-      { label: "Scope & roadmap" },
-    ],
-  },
-  {
-    duration: "PHASE 02",
-    title: "Architecture & Design",
-    description: "Design the data model, system architecture and key user flows.",
-    tags: [
-      { label: "System architecture", highlight: true },
-      { label: "Data modelling" },
-      { label: "UX flows & UI" },
-    ],
-  },
-  {
-    duration: "PHASE 03",
-    title: "Build & Iterate",
-    description: "Ship working software in short cycles with continuous review.",
-    tags: [
-      { label: "Weekly demos", highlight: true },
-      { label: "Automated testing" },
-      { label: "Code review" },
-    ],
-  },
-  {
-    duration: "PHASE 04",
-    title: "Launch & Scale",
-    description: "Harden, release and keep improving with real usage data.",
-    tags: [
-      { label: "Security review" },
-      { label: "Monitoring", highlight: true },
-      { label: "Ongoing support" },
-    ],
-  },
+  { step: "01", title: "Discover", description: "We learn about your business, customers and goals so we build the right thing." },
+  { step: "02", title: "Plan", description: "We agree scope, timeline and priorities in a clear, phased plan." },
+  { step: "03", title: "Design", description: "We shape the structure and look of the product and review it with you." },
+  { step: "04", title: "Develop", description: "We build in short cycles, with working software you can see along the way." },
+  { step: "05", title: "Launch & Support", description: "We release carefully, then stay on to fix, measure and improve." },
 ];
 
 export const whyChoose: { title: string; description: string }[] = [
   {
-    title: "Product thinking, not just code",
-    description:
-      "We question scope, prioritise outcomes and design for the people who will actually use the software.",
+    title: "Business-focused approach",
+    description: "We start from your goals, such as more enquiries, less manual work or faster sales, not from technology.",
   },
   {
-    title: "AI that ships safely",
-    description:
-      "We have built LLM features with structured outputs, approval steps and kill switches, not demos.",
+    title: "Tailored solutions",
+    description: "Every project is shaped around your business instead of forced into a generic template.",
   },
   {
-    title: "Full-stack ownership",
-    description:
-      "One accountable team from data model to UI, deployment and integrations.",
+    title: "Modern technologies",
+    description: "We build with proven tools like Next.js, React, Node.js and PostgreSQL that your business can rely on.",
   },
   {
-    title: "Built for real traffic",
-    description:
-      "Concurrency, queues, retries and tenant isolation are designed in from the start.",
+    title: "Performance and scalability",
+    description: "Fast pages and sound architecture, so your product keeps working as your customer base grows.",
   },
   {
-    title: "Transparent collaboration",
-    description:
-      "Frequent demos, direct access to engineers and plain-English communication.",
-  },
-  {
-    title: "International delivery",
-    description:
-      "Experience delivering multilingual, payment-enabled platforms for clients in several markets.",
+    title: "Long-term support",
+    description: "We stay available after launch for fixes, improvements and new features.",
   },
 ];
 
-/** Verifiable engineering facts from delivered work. Do not add numbers you cannot substantiate. */
-export const impactHighlights: { value: string; label: string; source: string }[] = [
-  {
-    value: "Thousands",
-    label: "of simultaneous booking requests handled during timed releases",
-    source: "Kultur Tonight",
-  },
-  {
-    value: "Millions",
-    label: "of records searchable with sub-second latency",
-    source: "wyszukaj dane",
-  },
-  {
-    value: "3 languages",
-    label: "served with real-time translation (EN / DE / FR)",
-    source: "Kultur Tonight",
-  },
-  {
-    value: "600,000+",
-    label: "lines of enterprise code maintained and extended",
-    source: "Enterprise client work",
-  },
-];
-
-export const industries: { name: string; description: string }[] = [
-  { name: "Healthcare & Wellness", description: "Genetic testing, patient journeys and recommendation engines." },
-  { name: "B2B Sales & Marketing", description: "AI lead scoring, outreach and CRM automation." },
-  { name: "HR & Recruitment", description: "Resume parsing, scorecards and candidate ranking." },
-  { name: "E-commerce & Retail", description: "Real-time storefronts and flexible payments." },
-  { name: "Events & Ticketing", description: "High-concurrency booking and multilingual experiences." },
-  { name: "Real Estate & Hospitality", description: "Listings, availability and reservation engines." },
-  { name: "Data & Information Services", description: "Large datasets, fast search and paid access." },
-  { name: "Education & Professional Networks", description: "Role-based communities and mentorship platforms." },
+export const valueProps: { title: string; description: string }[] = [
+  { title: "Quality", description: "Careful design and clean engineering, reviewed with you before launch." },
+  { title: "Performance", description: "Fast, mobile-friendly experiences that keep visitors engaged." },
+  { title: "Scalability", description: "Foundations that grow with your customers and your team." },
+  { title: "Business outcomes", description: "Every decision ties back to enquiries, efficiency or revenue." },
 ];
 
 /**
@@ -126,7 +52,7 @@ export const homeFaqs: FAQ[] = [
   {
     question: "What kinds of projects does DevFlowX take on?",
     answer:
-      "SaaS products, web applications, AI and LLM integrations, process automation, backend and API development, and custom software. If you are unsure which fits, book a consultation and we will help you scope it.",
+      "Business websites, e-commerce stores, custom software and SaaS, AI and workflow automation, and technical SEO. If you are unsure which fits, book a consultation and we will help you scope it.",
   },
   {
     question: "How long does a typical project take?",
@@ -141,7 +67,7 @@ export const homeFaqs: FAQ[] = [
   {
     question: "Do you work with international clients and time zones?",
     answer:
-      "Yes. We work remotely and have delivered for clients in Europe and the Middle East, with overlap for UAE, KSA and Qatar time zones.",
+      "Yes. We work remotely with clients internationally, including North America, the UK and Europe, and schedule calls around your time zone.",
   },
   {
     question: "Can you add AI to an existing product?",

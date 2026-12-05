@@ -6,9 +6,9 @@ import { ServiceCard } from "@/components/ui/ServiceCard";
 import { services } from "@/data/services";
 
 export const metadata: Metadata = {
-  title: "AI Automation, Web & Software Development Services",
+  title: "Web Development, Software, E-commerce, AI & SEO Services",
   description:
-    "DevFlowX offers AI automation, LLM integration, business process automation, website and web application development, SaaS, backend and API development, and custom software.",
+    "Website design and development, e-commerce, custom software, AI and business automation, and technical SEO for small businesses, startups and established companies.",
   alternates: { canonical: "/services" },
 };
 
@@ -19,10 +19,10 @@ export default function ServicesPage() {
         eyebrow="Services"
         title={
           <>
-            Capabilities to take you from <span className="text-gradient">idea to scale</span>
+            Digital services built to <span className="text-gradient">grow your business</span>
           </>
         }
-        description="Six focused services, delivered by engineers who care about the product, not just the code."
+        description="Five focused services, explained in plain language and delivered by a team that cares about your results."
       />
       <section className="pb-12">
         <Container>

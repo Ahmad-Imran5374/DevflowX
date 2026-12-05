@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { services } from "@/data/services";
-import { mainNav, siteConfig } from "@/lib/site";
+import { footerNav, siteConfig } from "@/lib/site";
 
 export function Footer() {
   const { social, contactEmail } = siteConfig;
@@ -12,7 +12,7 @@ export function Footer() {
           <Link href="/" aria-label="DevFlowX home">
             <Image src="/images/devflowx-logo-dark.svg" alt="DevFlowX" width={520} height={120} className="h-9 w-auto" />
           </Link>
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">{siteConfig.tagline}</p>
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">Websites, software and digital growth solutions for modern businesses. {siteConfig.tagline}</p>
           <address className="mt-5 text-sm not-italic leading-relaxed text-muted">
             <a href={siteConfig.address.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
               {siteConfig.address.lines.map((l) => (
@@ -53,7 +53,7 @@ export function Footer() {
         <nav aria-label="Company">
           <h2 className="text-sm font-medium text-white">Company</h2>
           <ul className="mt-4 space-y-3 text-sm text-muted">
-            {mainNav.map((n) => (
+            {footerNav.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="hover:text-white">
                   {n.label}
@@ -64,11 +64,11 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="text-sm font-medium text-white">Start a project</h2>
+          <h2 className="text-sm font-medium text-white">Get in touch</h2>
           <ul className="mt-4 space-y-3 text-sm text-muted">
             <li>
               <Link href="/contact?intent=quote" className="hover:text-white">
-                Get a Project Quote
+                Start Your Project
               </Link>
             </li>
             <li>

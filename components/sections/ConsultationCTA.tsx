@@ -3,8 +3,8 @@ import { Container } from "@/components/ui/Container";
 import { quoteHref, siteConfig } from "@/lib/site";
 
 export function ConsultationCTA({
-  title = "Ready to build something that works?",
-  description = "Tell us about your idea or challenge. We will help you scope it and map the fastest route to a successful launch.",
+  title = "Let's discuss your business requirements",
+  description = "Tell us what you want to achieve. We will help you scope it and map the clearest route to a successful launch.",
 }: {
   title?: string;
   description?: string;
@@ -24,7 +24,7 @@ export function ConsultationCTA({
               Book a Consultation
             </ButtonLink>
             <ButtonLink href={quoteHref} variant="secondary" size="lg">
-              Get a Project Quote
+              Start Your Project
             </ButtonLink>
           </div>
           <p className="mt-6 text-sm text-slate-400">
