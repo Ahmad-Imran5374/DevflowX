@@ -9,27 +9,34 @@ export function Footer() {
     <footer className="border-t border-line bg-navy-950">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <Link href="/" aria-label="DevFlowX home">
+          <Link href="/" aria-label="DevFlowX Solutions home" className="inline-flex items-center gap-2">
             <Image src="/images/devflowx-logo-dark.svg" alt="DevFlowX" width={520} height={120} className="h-9 w-auto" />
+            <span aria-hidden className="font-display -ml-9 text-xl font-medium text-slate-300">
+              Solutions
+            </span>
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">Websites, software and digital growth solutions for modern businesses. {siteConfig.tagline}</p>
-          <address className="mt-5 text-sm not-italic leading-relaxed text-muted">
-            <a href={siteConfig.address.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-              {siteConfig.address.lines.map((l) => (
-                <span key={l} className="block">
-                  {l}
-                </span>
-              ))}
+          {siteConfig.address && (
+            <address className="mt-5 text-sm not-italic leading-relaxed text-muted">
+              <a href={siteConfig.address.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                {siteConfig.address.lines.map((l) => (
+                  <span key={l} className="block">
+                    {l}
+                  </span>
+                ))}
+              </a>
+            </address>
+          )}
+          {siteConfig.whatsapp && (
+            <a
+              href={siteConfig.whatsapp.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 block text-sm text-brand-electric hover:text-white"
+            >
+              WhatsApp: {siteConfig.whatsapp.display}
             </a>
-          </address>
-          <a
-            href={siteConfig.whatsapp.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 block text-sm text-brand-electric hover:text-white"
-          >
-            WhatsApp: {siteConfig.whatsapp.display}
-          </a>
+          )}
           {contactEmail && (
             <a href={`mailto:${contactEmail}`} className="mt-2 inline-block text-sm text-brand-electric hover:text-white">
               {contactEmail}
@@ -77,7 +84,7 @@ export function Footer() {
                 className="hover:text-white"
                 {...(/^https?:/.test(siteConfig.bookingUrl) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               >
-                Book a Consultation
+                Book a Free Consultation
               </a>
             </li>
             {social.linkedin && (
@@ -98,7 +105,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-line">
-        <p className="mx-auto max-w-7xl px-5 py-6 text-xs text-slate-500 sm:px-8">
+        <p className="mx-auto max-w-7xl px-5 py-6 text-xs text-slate-400 sm:px-8">
           &copy; {siteConfig.name}. All rights reserved.
         </p>
       </div>

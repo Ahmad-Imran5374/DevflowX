@@ -12,11 +12,13 @@ export function LivePreview({
   title,
   url,
   poster,
+  noEmbed = false,
   className = "",
 }: {
   title: string;
   url?: string;
   poster: React.ReactNode;
+  noEmbed?: boolean;
   className?: string;
 }) {
   const [active, setActive] = useState(false);
@@ -61,20 +63,32 @@ export function LivePreview({
           <>
             <div className="absolute inset-0">{poster}</div>
             <div className="absolute inset-0 flex items-center justify-center bg-navy-950/40">
-              <button
-                type="button"
-                onClick={() => setActive(true)}
-                className="bg-brand-gradient inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-medium text-white shadow-[0_8px_30px_-8px_rgba(91,140,255,0.8)] transition-transform hover:-translate-y-0.5"
-              >
-                <MonitorPlay aria-hidden className="size-4" />
-                Load live preview
-              </button>
+              {noEmbed ? (
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-brand-gradient inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-medium text-white shadow-[0_8px_30px_-8px_rgba(91,140,255,0.8)] transition-transform hover:-translate-y-0.5"
+                >
+                  <ArrowUpRight aria-hidden className="size-4" />
+                  Visit live site
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setActive(true)}
+                  className="bg-brand-gradient inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-medium text-white shadow-[0_8px_30px_-8px_rgba(91,140,255,0.8)] transition-transform hover:-translate-y-0.5"
+                >
+                  <MonitorPlay aria-hidden className="size-4" />
+                  Load live preview
+                </button>
+              )}
             </div>
           </>
         )}
       </div>
       {active && (
-        <p className="border-t border-line px-4 py-2.5 text-xs text-slate-500">
+        <p className="border-t border-line px-4 py-2.5 text-xs text-slate-400">
           Some sites restrict embedding or may be a dev/staging build.{" "}
           <a href={url} target="_blank" rel="noopener noreferrer" className="text-brand-electric hover:underline">
             Open in a new tab

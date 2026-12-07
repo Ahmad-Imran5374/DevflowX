@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import { PageSkeleton } from "@/components/ui/PageSkeleton";
 import { ArrowUpRight, Check } from "lucide-react";
 import { ConsultationCTA } from "@/components/sections/ConsultationCTA";
 import { PageHero } from "@/components/sections/PageHero";
@@ -30,16 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/portfolio/[slug]"
   };
 }
 
-export default function ProjectPage({ params }: PageProps<"/portfolio/[slug]">) {
-  // Reading params inside Suspense lets the route shell render instantly.
-  return (
-    <Suspense fallback={<PageSkeleton />}>
-      <ProjectPageContent params={params} />
-    </Suspense>
-  );
-}
-
-async function ProjectPageContent({ params }: { params: PageProps<"/portfolio/[slug]">["params"] }) {
+export default async function ProjectPage({ params }: PageProps<"/portfolio/[slug]">) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
@@ -65,12 +54,13 @@ async function ProjectPageContent({ params }: { params: PageProps<"/portfolio/[s
           <LivePreview
             title={project.title}
             url={project.links?.[0]?.href}
+            noEmbed={project.noEmbed}
             poster={<ProjectVisual project={project} className="size-full" sizes="(min-width: 1024px) 60vw, 100vw" />}
             className="self-start"
           />
           <div className="space-y-10">
             <div>
-              <h2 className="text-sm font-medium uppercase tracking-widest text-slate-500">Highlights</h2>
+              <h2 className="text-sm font-medium uppercase tracking-widest text-slate-400">Highlights</h2>
               <ul className="mt-4 space-y-3">
                 {project.highlights.map((h) => (
                   <li key={h} className="flex gap-3 text-slate-200">
@@ -81,7 +71,7 @@ async function ProjectPageContent({ params }: { params: PageProps<"/portfolio/[s
               </ul>
             </div>
             <div>
-              <h2 className="text-sm font-medium uppercase tracking-widest text-slate-500">Technologies</h2>
+              <h2 className="text-sm font-medium uppercase tracking-widest text-slate-400">Technologies</h2>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {project.technologies.map((t) => (
                   <li key={t}>
@@ -92,12 +82,12 @@ async function ProjectPageContent({ params }: { params: PageProps<"/portfolio/[s
             </div>
             {project.status && (
               <p className="text-sm text-muted">
-                <span className="text-slate-500">Status:</span> {project.status}
+                <span className="text-slate-400">Status:</span> {project.status}
               </p>
             )}
             {relatedServices.length > 0 && (
               <div>
-                <h2 className="text-sm font-medium uppercase tracking-widest text-slate-500">Related services</h2>
+                <h2 className="text-sm font-medium uppercase tracking-widest text-slate-400">Related services</h2>
                 <ul className="mt-4 space-y-2">
                   {relatedServices.map((s) => (
                     <li key={s.slug}>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Urbanist } from "next/font/google";
+import { Geist, Urbanist } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -8,14 +8,13 @@ import { services } from "@/data/services";
 import { siteConfig } from "@/lib/site";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const display = Urbanist({ variable: "--font-display", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.seoTitle,
-    template: `%s | ${siteConfig.name}`,
+    template: `%s | ${siteConfig.shortName}`,
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
@@ -59,19 +58,12 @@ const structuredData = [
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
+    alternateName: [siteConfig.shortName],
     slogan: siteConfig.tagline,
     logo: `${siteConfig.url}/devflowx-app-512.png`,
     image: `${siteConfig.url}/opengraph-image`,
     ...(siteConfig.contactEmail ? { email: siteConfig.contactEmail } : {}),
-    telephone: siteConfig.whatsapp.tel,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Unit 1, 56 Chesterwood Crescent",
-      addressLocality: "Brampton",
-      addressRegion: "ON",
-      postalCode: "L6Y 0Z4",
-      addressCountry: "CA",
-    },
+    ...(siteConfig.whatsapp ? { telephone: siteConfig.whatsapp.tel } : {}),
     areaServed: "Worldwide",
     knowsAbout: [
       "Website design and development",
@@ -89,7 +81,7 @@ const structuredData = [
     "@id": `${siteConfig.url}/#website`,
     url: siteConfig.url,
     name: siteConfig.name,
-    alternateName: ["DevFlowX Studio", "Dev Flow X"],
+    alternateName: [siteConfig.shortName, "Dev Flow X"],
     publisher: { "@id": `${siteConfig.url}/#organization` },
     inLanguage: "en",
   },
@@ -105,15 +97,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${display.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <noscript>
+          <style>{`[style*="opacity: 0"],[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
         />
         <VisitTracker />
-        <Navbar services={navServices} />
+        <Navbar services={navServices} whatsappUrl={siteConfig.whatsapp?.url ?? null} />
         <main id="main" className="flex-1">
           {children}
         </main>

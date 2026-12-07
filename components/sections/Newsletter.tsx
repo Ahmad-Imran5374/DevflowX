@@ -7,10 +7,10 @@ export function Newsletter() {
       <Container className="flex flex-col items-start justify-between gap-8 border-t border-line pt-16 lg:flex-row lg:items-center">
         <div className="max-w-lg">
           <h2 id="newsletter-title" className="font-display text-3xl font-medium text-white">
-            Engineering insights, occasionally
+            Practical tips, occasionally
           </h2>
           <p className="mt-3 text-muted">
-            Practical notes on shipping software, AI and automation. No spam, unsubscribe any time.
+            Short notes on websites, software and automation for growing businesses. No spam, unsubscribe any time.
           </p>
         </div>
         <NewsletterForm />

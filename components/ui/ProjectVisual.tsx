@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MonitorSmartphone } from "lucide-react";
 import type { Project } from "@/types";
 
 const accents: Record<Project["accent"], string> = {
@@ -51,12 +52,13 @@ export function ProjectVisual({
           backgroundImage: "repeating-linear-gradient(115deg, transparent 0 28px, rgba(255,255,255,0.06) 28px 30px)",
         }}
       />
-      <span
-        aria-hidden
-        className="absolute bottom-4 left-5 max-w-[90%] truncate font-display text-4xl font-semibold tracking-tight text-white/20 sm:text-5xl"
-      >
-        {project.title}
-      </span>
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
+        <span aria-hidden className="flex size-12 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-brand-electric">
+          <MonitorSmartphone className="size-6" />
+        </span>
+        <span className="font-display text-2xl font-medium text-white sm:text-3xl">{project.title}</span>
+        <span className="text-xs text-slate-300">Walkthrough available on request</span>
+      </div>
     </div>
   );
 }

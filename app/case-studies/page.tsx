@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ConsultationCTA } from "@/components/sections/ConsultationCTA";
@@ -7,11 +8,12 @@ import { Container } from "@/components/ui/Container";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
 import { caseStudyProjects } from "@/data/projects";
 
-export const metadata: Metadata = {
-  title: "Case Studies",
-  description: "How DevFlowX approached real product challenges: the problem, solution, implementation and outcomes.",
-  alternates: { canonical: "/case-studies" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Case Studies: Real Business Solutions',
+  description:
+    'How DevFlowX Solutions approached real product challenges: the problem, solution, implementation and outcomes.',
+  path: '/case-studies',
+});
 
 export default function CaseStudiesPage() {
   const items = caseStudyProjects();
@@ -21,7 +23,7 @@ export default function CaseStudiesPage() {
         eyebrow="Case studies"
         title={
           <>
-            Real problems, <span className="text-gradient">engineered solutions</span>
+            Real problems, <span className="text-gradient">practical solutions</span>
           </>
         }
         description="A closer look at how we approached the challenge, what we built and what it delivered."
@@ -38,7 +40,7 @@ export default function CaseStudiesPage() {
                     sizes="(min-width: 768px) 50vw, 100vw"
                   />
                   <div className="flex flex-col justify-center p-8 sm:p-12">
-                    <p className="text-xs uppercase tracking-widest text-slate-500">{p.category}</p>
+                    <p className="text-xs uppercase tracking-widest text-slate-400">{p.category}</p>
                     <h2 className="mt-3 font-display text-3xl font-medium text-white">
                       <Link href={`/case-studies/${p.slug}`} className="after:absolute after:inset-0 after:content-['']">
                         {p.title}

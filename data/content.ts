@@ -15,7 +15,7 @@ export const processPhases: {
 export const whyChoose: { title: string; description: string }[] = [
   {
     title: "Business-focused approach",
-    description: "We start from your goals, such as more enquiries, less manual work or faster sales, not from technology.",
+    description: "We start from your goals, such as more inquiries, less manual work or faster sales, not from technology.",
   },
   {
     title: "Tailored solutions",
@@ -36,10 +36,10 @@ export const whyChoose: { title: string; description: string }[] = [
 ];
 
 export const valueProps: { title: string; description: string }[] = [
-  { title: "Quality", description: "Careful design and clean engineering, reviewed with you before launch." },
+  { title: "Quality", description: "Careful design and dependable build quality, reviewed with you before launch." },
   { title: "Performance", description: "Fast, mobile-friendly experiences that keep visitors engaged." },
   { title: "Scalability", description: "Foundations that grow with your customers and your team." },
-  { title: "Business outcomes", description: "Every decision ties back to enquiries, efficiency or revenue." },
+  { title: "Business outcomes", description: "Every decision ties back to inquiries, efficiency or revenue." },
 ];
 
 /**
@@ -50,7 +50,7 @@ export const testimonials: Testimonial[] = [];
 
 export const homeFaqs: FAQ[] = [
   {
-    question: "What kinds of projects does DevFlowX take on?",
+    question: "What kinds of projects does DevFlowX Solutions take on?",
     answer:
       "Business websites, e-commerce stores, custom software and SaaS, AI and workflow automation, and technical SEO. If you are unsure which fits, book a consultation and we will help you scope it.",
   },
@@ -82,14 +82,14 @@ export const homeFaqs: FAQ[] = [
 ];
 
 export const aboutValues: { title: string; description: string }[] = [
-  { title: "Outcome-driven", description: "Every feature must serve a measurable business or user goal." },
-  { title: "User-first", description: "Clarity, speed and accessibility come before cleverness." },
+  { title: "Outcome-driven", description: "Every feature should serve a clear business goal." },
+  { title: "Customer-first", description: "Clarity, speed and accessibility come before cleverness." },
   { title: "Lean and honest", description: "Right-sized tech, clear trade-offs and no inflated promises." },
   { title: "Safe by design", description: "Security, reliability and human oversight are built in, not bolted on." },
 ];
 
 export const expertise: { area: string; items: string[] }[] = [
-  { area: "AI & LLM", items: ["OpenAI", "OpenRouter", "DeepSeek", "RAG", "Structured outputs", "AI agents", "Vapi voice"] },
+  { area: "AI & automation", items: ["OpenAI", "OpenRouter", "DeepSeek", "RAG", "Structured outputs", "AI agents", "Vapi voice"] },
   { area: "Front end", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "React Native"] },
   { area: "Back end", items: ["Node.js", "Express", "Nest.js", "REST & webhooks", "BullMQ", "Socket.io"] },
   { area: "Data & infra", items: ["PostgreSQL", "MongoDB", "Prisma", "Redis", "Docker", "AWS S3", "Cloudflare R2"] },

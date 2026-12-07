@@ -14,6 +14,7 @@ export function ServiceCard({ service }: { service: Service }) {
           {service.title}
         </Link>
       </h3>
+      {service.headline && <p className="mt-3 text-balance text-lg font-medium leading-snug text-slate-100">{service.headline}</p>}
       <p className="mt-3 leading-relaxed text-muted">{service.summary}</p>
       <ul className="mt-4 flex-1 space-y-1.5 text-sm text-slate-400">
         {service.deliverables.slice(0, 3).map((d) => (

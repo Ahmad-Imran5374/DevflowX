@@ -8,9 +8,9 @@ export function TrustSection() {
     <section aria-labelledby="trust-title" className="border-y border-line bg-navy-900/40 py-20 sm:py-28">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
         <SectionHeading
-          eyebrow="Why it matters"
-          title={<span id="trust-title">Your digital presence is your first impression</span>}
-          description="Customers judge your business by how it looks, loads and works online. Reliable digital solutions build trust, save your team time and make it easier for the right customers to choose you."
+          eyebrow="Websites that work for you"
+          title={<span id="trust-title">Websites That Attract Customers and Grow Your Business.</span>}
+          description="We create attractive, user-friendly and high-performing websites that help businesses build credibility, reach more customers and grow online."
         />
         <ul className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2">
           {valueProps.map((v, i) => (

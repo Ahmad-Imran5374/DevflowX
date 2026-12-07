@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import { PageSkeleton } from "@/components/ui/PageSkeleton";
 import { Check } from "lucide-react";
 import { ConsultationCTA } from "@/components/sections/ConsultationCTA";
 import { FAQSection } from "@/components/sections/FAQSection";
@@ -31,16 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   };
 }
 
-export default function ServicePage({ params }: PageProps<"/services/[slug]">) {
-  // Reading params inside Suspense lets the route shell render instantly.
-  return (
-    <Suspense fallback={<PageSkeleton />}>
-      <ServicePageContent params={params} />
-    </Suspense>
-  );
-}
-
-async function ServicePageContent({ params }: { params: PageProps<"/services/[slug]">["params"] }) {
+export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params;
   const service = getService(slug);
   if (!service) notFound();
@@ -48,9 +37,22 @@ async function ServicePageContent({ params }: { params: PageProps<"/services/[sl
 
   return (
     <>
-      <PageHero eyebrow="Service" title={service.title} description={service.summary}>
+      <PageHero
+        eyebrow="Service"
+        title={
+          service.headline ? (
+            <>
+              {service.title}
+              <span className="mt-4 block text-balance text-2xl font-normal leading-snug text-slate-200 sm:text-3xl">{service.headline}</span>
+            </>
+          ) : (
+            service.title
+          )
+        }
+        description={service.summary}
+      >
         <ButtonLink href={siteConfig.bookingUrl} size="lg">
-          Book a Consultation
+          Book a Free Consultation
         </ButtonLink>
         <ButtonLink href={`/contact?intent=quote&service=${service.slug}`} variant="secondary" size="lg">
           Start Your Project

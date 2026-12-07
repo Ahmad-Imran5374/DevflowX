@@ -17,9 +17,9 @@ export function ServicesOverview() {
           }
           description="Five focused services that work on their own or together, explained in plain language and built around your goals."
         />
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {services.map((s, i) => (
-            <li key={s.slug}>
+            <li key={s.slug} className={`lg:col-span-2 ${i === services.length - 1 ? "sm:col-span-2" : ""} ${i >= 3 ? "lg:col-span-3" : ""}`}>
               <Reveal delay={(i % 3) * 0.07} className="h-full">
                 <ServiceCard service={s} />
               </Reveal>

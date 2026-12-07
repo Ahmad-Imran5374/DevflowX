@@ -12,7 +12,7 @@ export const projects: Project[] = [
     slug: "joryka",
     title: "Joryka",
     tagline: "Multi-warehouse POS and inventory platform",
-    category: "SaaS",
+    category: "Business Software",
     summary:
       "A multi-tenant point-of-sale and inventory platform with multi-warehouse stock, carton/unit handling, customers, quotations, invoices and reporting.",
     highlights: [
@@ -150,6 +150,7 @@ export const projects: Project[] = [
     technologies: ["MongoDB", "Express", "React", "Node.js", "AWS S3", "Stripe", "i18next"],
     serviceSlugs: ["website-design-development", "custom-software-development"],
     featured: true,
+    noEmbed: true,
     links: [{ href: "https://wyszukajdane.pl", label: "Visit wyszukajdane.pl" }],
     image: "/images/projects/wyszukaj-dane.png",
     accent: "cyan",
@@ -181,11 +182,10 @@ export const projects: Project[] = [
       "Real-time order tracking and inventory via Socket.io",
       "Media stored on Cloudflare R2",
       "Lemon Squeezy payments plus Cash on Delivery",
-      "Self-managed Linux server with custom domain and SSL",
+      "Self-managed Linux server deployment with a custom domain",
     ],
     technologies: ["Next.js", "Node.js", "Socket.io", "Cloudflare R2", "Lemon Squeezy", "Linux"],
-    serviceSlugs: ["ecommerce-solutions", "website-design-development"],
-    links: [{ href: "https://zavaro-wear.com", label: "Visit zavaro-wear.com" }],
+    serviceSlugs: ["ecommerce-solutions", "website-design-development"],
     accent: "violet",
     image: "/images/projects/zavaro.png",
     caseStudy: {
@@ -197,7 +197,7 @@ export const projects: Project[] = [
         "Built multi-collection catalogues with server-side rendering for SEO.",
         "Used Socket.io for live order and inventory updates.",
         "Integrated Lemon Squeezy with webhook handling, plus Cash on Delivery.",
-        "Deployed over SSH on Linux with a custom domain and SSL configuration.",
+        "Deployed over SSH on a self-managed Linux server with a custom domain.",
       ],
       results: [
         "Live storefront with real-time order and inventory updates.",
@@ -317,7 +317,7 @@ export const projects: Project[] = [
     slug: "dentment",
     title: "Dentment",
     tagline: "Professional network for dental mentors and students",
-    category: "SaaS",
+    category: "Business Software",
     summary:
       "A professional networking platform connecting dental mentors, students and practitioners, with secure authentication and role-based access.",
     highlights: ["Role-based authorisation", "Secure authentication", "Mentor / student / practitioner matching"],
@@ -331,7 +331,7 @@ export const projects: Project[] = [
 
 export const projectCategories: ("All" | ProjectCategory)[] = [
   "All",
-  "SaaS",
+  "Business Software",
   "AI & LLM",
   "Web Applications",
   "E-commerce",

@@ -9,7 +9,7 @@ import { budgetOptions, validateContact, type ContactInput, type FieldErrors } f
 type Status = "idle" | "loading" | "success" | "error";
 
 const fieldCls =
-  "mt-2 w-full rounded-xl border border-white/10 bg-navy-950/60 px-4 py-3 text-white placeholder:text-slate-500 transition-colors focus:border-brand-electric focus:outline-none aria-[invalid=true]:border-red-400";
+  "mt-2 w-full rounded-xl border border-white/10 bg-navy-950/60 px-4 py-3 text-white placeholder:text-slate-400 transition-colors focus:border-brand-electric focus:outline-none aria-[invalid=true]:border-red-400";
 
 export function ContactForm({ services }: { services: { slug: string; title: string }[] }) {
   const params = useSearchParams();
@@ -129,7 +129,7 @@ export function ContactForm({ services }: { services: { slug: string; title: str
 
       <div>
         <label htmlFor="company" className="text-sm font-medium text-slate-200">
-          Company <span className="text-slate-500">(optional)</span>
+          Company <span className="text-slate-400">(optional)</span>
         </label>
         <input id="company" name="company" autoComplete="organization" className={fieldCls} {...err("company")} />
         {fieldError("company")}

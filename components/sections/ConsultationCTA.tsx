@@ -1,4 +1,7 @@
+import Link from "next/link";
+import { MessageCircle } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
+import { RequirementsButton } from "@/components/ui/RequirementsButton";
 import { Container } from "@/components/ui/Container";
 import { quoteHref, siteConfig } from "@/lib/site";
 
@@ -21,31 +24,21 @@ export function ConsultationCTA({
           <p className="mx-auto mt-5 max-w-xl text-lg text-slate-300">{description}</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <ButtonLink href={siteConfig.bookingUrl} size="lg">
-              Book a Consultation
+              Book a Free Consultation
             </ButtonLink>
-            <ButtonLink href={quoteHref} variant="secondary" size="lg">
-              Start Your Project
-            </ButtonLink>
+            <RequirementsButton size="lg" />
+            {siteConfig.whatsapp && (
+              <ButtonLink href={siteConfig.whatsapp.url} variant="secondary" size="lg">
+                <MessageCircle aria-hidden className="size-4 text-emerald-400" />
+                Chat on WhatsApp
+              </ButtonLink>
+            )}
           </div>
           <p className="mt-6 text-sm text-slate-400">
-            Prefer not to book a call?{" "}
-            <a
-              href={siteConfig.formUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-brand-electric underline-offset-4 hover:underline"
-            >
-              Fill our quick form
-            </a>
-            {" or "}
-            <a
-              href={siteConfig.whatsapp.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-brand-electric underline-offset-4 hover:underline"
-            >
-              message us on WhatsApp
-            </a>
+            Prefer to write to us?{" "}
+            <Link href={quoteHref} className="text-brand-electric underline underline-offset-4 hover:text-white">
+              Send a project inquiry
+            </Link>
             .
           </p>
         </div>

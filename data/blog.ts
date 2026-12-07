@@ -90,73 +90,73 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "multi-tenant-saas-data-isolation",
-    title: "Multi-tenant SaaS: keeping customer data isolated",
+    title: "Building software for many customers: keeping each customer's data private",
     excerpt:
-      "The main approaches to tenant isolation in PostgreSQL, and how to enforce it in your application layer.",
-    category: "Engineering",
+      "If you plan to sell your software to other businesses, here is what customer data separation means and what to ask your developer.",
+    category: "Software",
     date: "2026-11-18",
-    readingMinutes: 6,
+    readingMinutes: 5,
     author: "DevFlowX Team",
     sections: [
       {
         paragraphs: [
-          "In a multi-tenant SaaS product, many customers share the same application. The most important guarantee you make is simple: one customer must never see another's data.",
+          "If you are building a software product that many businesses will use, one promise matters more than any feature: one customer must never see another customer's data. Losing that trust is very hard to win back.",
         ],
       },
       {
-        heading: "Three common approaches",
-        paragraphs: ["Each has trade-offs between isolation, cost and operational complexity:"],
+        heading: "Three common ways to separate customer data",
+        paragraphs: ["Each option trades off protection, cost and effort to maintain:"],
         list: [
-          "Shared tables with a tenant identifier column: simplest and cheapest, relies on disciplined enforcement.",
-          "Schema per tenant: stronger separation, more migration overhead.",
-          "Database per tenant: strongest isolation, highest cost and complexity.",
+          "One shared database with every record tagged by customer: the simplest and cheapest option, and it depends on careful, consistent checks.",
+          "A separate section of the database per customer: stronger separation, with more work to maintain.",
+          "A completely separate database per customer: the strongest separation, and the highest cost.",
         ],
       },
       {
-        heading: "Enforce it in one place",
+        heading: "What to ask your developer",
         paragraphs: [
-          "Whatever model you choose, do not rely on every developer remembering a filter. Centralise tenant scoping in your data-access layer so queries are scoped by default, and add automated tests that attempt cross-tenant access.",
+          "Ask where customer separation is enforced. It should be handled centrally, so no one has to remember it on every screen, and it should be covered by automated tests that try to cross the line.",
         ],
       },
       {
-        heading: "Consider database-level guards",
+        heading: "Add a second safety net",
         paragraphs: [
-          "PostgreSQL row-level security can act as a second line of defence, so a missed filter in application code does not become a data leak.",
+          "Modern databases such as PostgreSQL can enforce separation themselves. This acts as a backup, so a single mistake in the application does not become a data leak.",
         ],
       },
     ],
   },
   {
     slug: "reliable-background-jobs-queues-and-retries",
-    title: "Reliable background jobs: queues, retries and idempotency",
+    title: "Why your business software should never make customers wait",
     excerpt:
-      "How to move slow or flaky work out of the request cycle and make it safe to retry.",
-    category: "Engineering",
+      "Slow tasks like sending emails, taking payments or running AI should happen in the background. Here is why that matters and how it is done.",
+    category: "Software",
     date: "2026-11-22",
-    readingMinutes: 5,
+    readingMinutes: 4,
     author: "DevFlowX Team",
     sections: [
       {
         paragraphs: [
-          "API calls to LLMs, email providers or payment gateways can be slow or fail intermittently. Running them inside a web request makes your application feel unreliable. A job queue gives you a better model.",
+          "Sending emails, taking payments and calling AI services can be slow, and sometimes they fail. If your website waits for each one while the customer watches a spinner, the whole experience feels unreliable.",
         ],
       },
       {
-        heading: "Queue the work",
+        heading: "Do the slow work in the background",
         paragraphs: [
-          "Accept the request, store the intent, return quickly and let a worker process the job. Queues such as BullMQ on Redis provide delays, concurrency control and visibility into job state.",
+          "A better design records the request, confirms it straight away and lets a background worker finish the job. Customers stay moving, and your team can see what is pending.",
         ],
       },
       {
-        heading: "Retry with backoff",
+        heading: "Try again automatically",
         paragraphs: [
-          "Transient failures are normal. Retry with exponential backoff, cap the number of attempts and move permanently failing jobs to a dead-letter state you can inspect.",
+          "Temporary failures are normal. Good systems retry with increasing pauses, give up after a sensible number of attempts and flag anything that keeps failing so a person can look at it.",
         ],
       },
       {
-        heading: "Make jobs idempotent",
+        heading: "Make retries safe",
         paragraphs: [
-          "A retried job must not charge a customer twice or send the same email twice. Use idempotency keys and check state before acting, so running a job again is always safe.",
+          "A retry must never charge a customer twice or send the same email twice. Ask your developer how the system prevents duplicates, so running a task again is always safe.",
         ],
       },
     ],

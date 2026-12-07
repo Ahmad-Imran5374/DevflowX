@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Target, Telescope, UserRound } from "lucide-react";
 import { ConsultationCTA } from "@/components/sections/ConsultationCTA";
 import { PageHero } from "@/components/sections/PageHero";
@@ -7,11 +8,12 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { aboutValues, expertise } from "@/data/content";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "DevFlowX is a digital agency building websites, custom software and automation for businesses in North America, the UK and Europe.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'About Our Digital Agency',
+  description:
+    'DevFlowX Solutions is a digital agency building websites, custom software and automation for businesses in North America, the UK and Europe.',
+  path: '/about',
+});
 
 // Add real team members here, e.g. { name: "Jane Doe", role: "Founder & CEO" }.
 // The Team section stays hidden while this list is empty. Do not publish invented people.
@@ -21,13 +23,13 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About DevFlowX"
+        eyebrow="About DevFlowX Solutions"
         title={
           <>
             A digital partner that cares about <span className="text-gradient">your outcomes</span>
           </>
         }
-        description="DevFlowX designs and builds websites, custom software and digital solutions for small businesses, startups and established companies that want to grow online without cutting corners."
+        description="DevFlowX Solutions designs and builds websites, custom software and digital solutions for small businesses, startups and established companies that want to grow online without cutting corners."
       />
 
       <section aria-labelledby="mission-title" className="py-16">
@@ -39,7 +41,7 @@ export default function AboutPage() {
             <Target aria-hidden className="size-7 text-brand-electric" />
             <h3 className="mt-5 font-display text-2xl text-white">Our mission</h3>
             <p className="mt-3 leading-relaxed text-muted">
-              To help businesses grow with reliable digital solutions, combining clear thinking, solid engineering and
+              To help businesses grow with reliable digital solutions, combining clear thinking, careful design and dependable
               practical technology so every release creates real value.
             </p>
           </div>
@@ -70,7 +72,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="expertise-title" className="py-16">
         <Container>
-          <SectionHeading eyebrow="Expertise" title={<span id="expertise-title">Technical depth</span>} />
+          <SectionHeading eyebrow="Technology" title={<span id="expertise-title">Tools we build with</span>} />
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {expertise.map((e) => (
               <div key={e.area} className="surface rounded-3xl p-7">

@@ -32,10 +32,11 @@ export const services: Service[] = [
     slug: "website-design-development",
     title: "Website Design & Development",
     shortTitle: "Websites",
+    headline: "Websites That Attract Customers and Grow Your Business.",
     summary:
-      "Fast, professional websites that explain what you do, build trust with new customers and turn visitors into enquiries.",
+      "We create attractive, user-friendly and high-performing websites that help businesses build credibility, reach more customers and grow online.",
     seoDescription:
-      "Website design and development for business websites, landing pages, corporate sites and custom web applications. Fast, mobile-friendly and SEO-ready, by DevFlowX.",
+      "Website design and development for businesses: landing pages, corporate sites and web apps. Fast, mobile-friendly and SEO-ready, by DevFlowX Solutions.",
     icon: "app-window",
     problems: [
       "A website that looks dated or doesn't explain clearly what you offer.",
@@ -81,7 +82,7 @@ export const services: Service[] = [
     summary:
       "Online stores that are easy to shop, simple to manage and ready to take payments from customers anywhere.",
     seoDescription:
-      "E-commerce website development: online stores, smooth shopping experiences and secure payment gateway integration, built by DevFlowX.",
+      "E-commerce website development: online stores, smooth shopping experiences and secure payment gateway integration, built by DevFlowX Solutions.",
     icon: "shopping-cart",
     problems: [
       "Customers abandoning checkout because it is slow or confusing.",
@@ -124,23 +125,27 @@ export const services: Service[] = [
     slug: "custom-software-development",
     title: "Custom Software Development",
     shortTitle: "Custom Software",
+    headline: "Custom Billing Software That Makes Online Shopping Easier and Hassle-Free.",
     summary:
-      "Business management systems, SaaS products and dashboards built around how your company actually works.",
+      "We build customized billing and business management solutions that simplify transactions, manage orders and make everyday business operations easier.",
     seoDescription:
-      "Custom software development: business management systems, SaaS applications, dashboards, APIs and integrations built by DevFlowX.",
+      "Custom billing and business management software that simplifies transactions and manages orders, plus dashboards and integrations, by DevFlowX Solutions.",
     icon: "code-xml",
     problems: [
-      "Off-the-shelf tools that don't fit how your business works.",
-      "Spreadsheets and email threads acting as critical systems.",
-      "An idea that needs to become a reliable, billable product.",
+      "Billing and orders handled in spreadsheets, messages or tools that don't fit.",
+      "Everyday transactions that take too long to record and check.",
+      "Off-the-shelf software that doesn't match how your business works.",
       "Systems that don't talk to each other.",
+      "A software idea that needs to become a reliable product people can subscribe to.",
     ],
     deliverables: [
+      "Custom billing and invoicing tailored to your business",
+      "Order and customer management",
       "Business management systems and internal tools",
-      "SaaS applications with subscriptions and roles",
       "Custom dashboards and reporting",
+      "Online ordering and payment features, where your project needs them",
+      "SaaS products with subscriptions, roles and permissions",
       "API development and third-party integrations",
-      "Background jobs, queues and notifications",
       "Documentation and a clean hand-off",
     ],
     technologies: ["TypeScript", "React", "Next.js", "Node.js", "Nest.js", "PostgreSQL", "Prisma", "Redis", "Docker"],
@@ -159,6 +164,11 @@ export const services: Service[] = [
           "Usually. We routinely build against third-party REST APIs and webhooks, including Stripe, Calendly and CRM platforms.",
       },
       {
+        question: "Does billing software include online payments or online shopping?",
+        answer:
+          "Only if your business needs it. Billing, invoicing and order management come first. We add online ordering, payment gateways such as Stripe, or integrations with your store when your project calls for them, and agree that scope with you up front.",
+      },
+      {
         question: "Who owns the code?",
         answer: "Ownership terms are agreed in the contract before work begins.",
       },
@@ -172,7 +182,7 @@ export const services: Service[] = [
     summary:
       "Practical AI and automated workflows that remove repetitive work, with people kept in control of important decisions.",
     seoDescription:
-      "AI integration and business automation: LLM integrations, workflow automation and intelligent business processes by DevFlowX.",
+      "AI integration and business automation: LLM integrations, workflow automation and intelligent business processes by DevFlowX Solutions.",
     icon: "brain-circuit",
     problems: [
       "Teams copying data between tools by hand.",
@@ -218,7 +228,7 @@ export const services: Service[] = [
     summary:
       "Technical SEO and performance work that helps the right customers find your business online.",
     seoDescription:
-      "Technical SEO, website performance optimization and online visibility improvements for businesses, by DevFlowX.",
+      "Technical SEO, website performance optimization and online visibility improvements for businesses, by DevFlowX Solutions.",
     icon: "trending-up",
     problems: [
       "A website that search engines struggle to understand.",

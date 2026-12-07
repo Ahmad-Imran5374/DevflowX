@@ -28,7 +28,7 @@
 
   --font-sans: var(--font-geist-sans);
   --font-display: var(--font-display);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-card: 1.5rem;
 }
@@ -131,4 +131,53 @@ body {
     linear-gradient(180deg, rgba(124, 58, 237, 0.18), rgba(5, 8, 22, 0));
   border-top: 2px solid rgba(167, 139, 250, 0.55);
   box-shadow: 0 -18px 60px -10px rgba(91, 140, 255, 0.45);
+}
+
+/* ---------- Hero motion (CSS only: works without JS, no hydration delay) ---------- */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-rise-soft {
+  from { transform: translateY(14px); }
+  to { transform: none; }
+}
+@keyframes hero-pop {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes hero-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes hero-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(36px, 28px, 0); }
+}
+@keyframes hero-wheel {
+  0% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(10px); }
+}
+
+.hero-in { animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) backwards; }
+/* Headline: translate only, so the LCP text is never invisible. */
+.hero-in-soft { animation: hero-rise-soft 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) backwards; }
+.hero-pop { animation: hero-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) backwards; }
+.hero-float { animation: hero-float var(--dur, 7s) ease-in-out var(--delay, 0s) infinite; }
+.hero-spin { animation: hero-spin var(--dur, 70s) linear infinite; }
+.hero-drift { animation: hero-drift 28s ease-in-out infinite alternate; }
+.hero-wheel { animation: hero-wheel 2s ease-out infinite; }
+
+@media (min-width: 1024px) {
+  .hero-tilt { transform: perspective(1600px) rotateY(-7deg) rotateX(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in, .hero-in-soft, .hero-pop, .hero-float, .hero-spin, .hero-drift, .hero-wheel {
+    animation: none !important;
+  }
 }

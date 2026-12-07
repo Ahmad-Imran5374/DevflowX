@@ -43,7 +43,7 @@ export function BlogList({ posts, categories }: { posts: PostSummary[]; categori
         {visible.map((post) => (
           <li key={post.slug}>
             <article className="group relative flex h-full flex-col rounded-3xl border border-line bg-navy-900/60 p-7 transition-colors hover:border-brand-electric/50">
-              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
                 <Badge>{post.category}</Badge>
                 <time dateTime={post.date}>{post.dateLabel}</time>
                 <span>{post.readingMinutes} min read</span>

@@ -61,7 +61,7 @@ export function NewsletterForm() {
           required
           aria-invalid={status === "error" ? true : undefined}
           aria-describedby="newsletter-status"
-          className="min-w-0 flex-1 bg-transparent px-4 text-white placeholder:text-slate-500 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent px-4 text-white placeholder:text-slate-400 focus:outline-none"
         />
         <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
           <input name="website" tabIndex={-1} autoComplete="off" />

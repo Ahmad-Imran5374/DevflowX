@@ -4,13 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { mainNav, siteConfig } from "@/lib/site";
 
 type NavService = { slug: string; shortTitle: string; title: string };
 
-export function Navbar({ services }: { services: NavService[] }) {
+export function Navbar({ services, whatsappUrl }: { services: NavService[]; whatsappUrl: string | null }) {
   const pathname = usePathname();
   // The menu is "open" only for the page it was opened on, so navigating closes it without an effect.
   const [openAt, setOpenAt] = useState<string | null>(null);
@@ -47,8 +47,11 @@ export function Navbar({ services }: { services: NavService[] }) {
         aria-label="Main"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full border border-white/10 bg-navy-900/70 pl-5 pr-2.5 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)] backdrop-blur-xl"
       >
-        <Link href="/" aria-label="DevFlowX home" className="shrink-0">
+        <Link href="/" aria-label="DevFlowX Solutions home" className="flex shrink-0 items-center gap-2">
           <Image src="/images/devflowx-logo-dark.svg" alt="DevFlowX" width={520} height={120} className="h-8 w-auto" priority />
+          <span aria-hidden className="font-display -ml-8 text-lg font-medium text-slate-300">
+            Solutions
+          </span>
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -89,7 +92,7 @@ export function Navbar({ services }: { services: NavService[] }) {
         <div className="flex items-center gap-2">
           {/* Wrapper (not a className on the button) hides it reliably below sm. */}
           <div className="hidden sm:block">
-            <ButtonLink href={siteConfig.bookingUrl}>Book a Consultation</ButtonLink>
+            <ButtonLink href={siteConfig.bookingUrl}>Book a Free Consultation</ButtonLink>
           </div>
           <button
             type="button"
@@ -112,7 +115,7 @@ export function Navbar({ services }: { services: NavService[] }) {
           <Link href="/" className="block rounded-xl px-3 py-3 text-slate-200 hover:bg-white/5">
             Home
           </Link>
-          <p className="px-3 pb-2 pt-3 text-xs font-medium uppercase tracking-widest text-slate-500">Services</p>
+          <p className="px-3 pb-2 pt-3 text-xs font-medium uppercase tracking-widest text-slate-400">Services</p>
           <ul>
             {services.map((s) => (
               <li key={s.slug}>
@@ -134,11 +137,17 @@ export function Navbar({ services }: { services: NavService[] }) {
           </ul>
           <div className="mt-4 flex flex-col gap-2">
             <ButtonLink href={siteConfig.bookingUrl} size="lg" className="w-full">
-              Book a Consultation
+              Book a Free Consultation
             </ButtonLink>
             <ButtonLink href="/contact?intent=quote" variant="secondary" size="lg" className="w-full">
               Start Your Project
             </ButtonLink>
+            {whatsappUrl && (
+              <ButtonLink href={whatsappUrl} variant="secondary" size="lg" className="w-full">
+                <MessageCircle aria-hidden className="size-4 text-emerald-400" />
+                Chat on WhatsApp
+              </ButtonLink>
+            )}
           </div>
         </div>
       )}

@@ -10,7 +10,7 @@ export function WhyChoose() {
       <Container className="grid gap-14 lg:grid-cols-[1fr_1.4fr]">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading
-            eyebrow="Why DevFlowX"
+            eyebrow="Why DevFlowX Solutions"
             title={<span id="why-title">A digital partner focused on your results</span>}
             description="Clear communication, tailored solutions and technology chosen to serve your business."
           />

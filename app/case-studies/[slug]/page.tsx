@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import { PageSkeleton } from "@/components/ui/PageSkeleton";
 import { Check } from "lucide-react";
 import { ConsultationCTA } from "@/components/sections/ConsultationCTA";
 import { PageHero } from "@/components/sections/PageHero";
@@ -37,16 +35,7 @@ function Block({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-export default function CaseStudyPage({ params }: PageProps<"/case-studies/[slug]">) {
-  // Reading params inside Suspense lets the route shell render instantly.
-  return (
-    <Suspense fallback={<PageSkeleton />}>
-      <CaseStudyPageContent params={params} />
-    </Suspense>
-  );
-}
-
-async function CaseStudyPageContent({ params }: { params: PageProps<"/case-studies/[slug]">["params"] }) {
+export default async function CaseStudyPage({ params }: PageProps<"/case-studies/[slug]">) {
   const { slug } = await params;
   const project = getProject(slug);
   const cs = project?.caseStudy;

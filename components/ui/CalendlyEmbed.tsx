@@ -1,5 +1,13 @@
 import { siteConfig } from "@/lib/site";
 
+export function canEmbedBooking() {
+  try {
+    return new URL(siteConfig.bookingUrl).hostname === "calendly.com";
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Inline Calendly scheduler themed to the site (navy background, electric-blue accents).
  * Renders only when the configured booking URL is a Calendly link.

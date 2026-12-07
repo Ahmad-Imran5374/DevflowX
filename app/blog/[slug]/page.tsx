@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import { PageSkeleton } from "@/components/ui/PageSkeleton";
 import { ArrowLeft } from "lucide-react";
 import { ConsultationCTA } from "@/components/sections/ConsultationCTA";
 import { Badge } from "@/components/ui/Badge";
@@ -35,16 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   };
 }
 
-export default function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
-  // Reading params inside Suspense lets the route shell render instantly.
-  return (
-    <Suspense fallback={<PageSkeleton />}>
-      <BlogPostPageContent params={params} />
-    </Suspense>
-  );
-}
-
-async function BlogPostPageContent({ params }: { params: PageProps<"/blog/[slug]">["params"] }) {
+export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();
@@ -68,7 +57,7 @@ async function BlogPostPageContent({ params }: { params: PageProps<"/blog/[slug]
             <ArrowLeft aria-hidden className="size-4" /> All articles
           </Link>
           <header className="mt-8">
-            <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500">
+            <div className="flex flex-wrap items-center gap-3 text-sm text-slate-400">
               <Badge>{post.category}</Badge>
               <time dateTime={post.date}>{formatDate(post.date)}</time>
               <span>{post.readingMinutes} min read</span>
@@ -95,7 +84,7 @@ async function BlogPostPageContent({ params }: { params: PageProps<"/blog/[slug]
               </section>
             ))}
           </div>
-          <p className="mt-14 border-t border-line pt-6 text-sm text-slate-500">Written by {post.author}</p>
+          <p className="mt-14 border-t border-line pt-6 text-sm text-slate-400">Written by {post.author}</p>
         </Container>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </article>

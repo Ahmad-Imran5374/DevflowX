@@ -16,6 +16,8 @@ export type Service = {
   slug: string;
   title: string;
   shortTitle: string;
+  /** Customer-facing benefit headline shown beneath the service title. */
+  headline?: string;
   summary: string;
   seoDescription: string;
   icon: ServiceIconName;
@@ -29,7 +31,7 @@ export type Service = {
 };
 
 export type ProjectCategory =
-  | "SaaS"
+  | "Business Software"
   | "AI & LLM"
   | "Web Applications"
   | "E-commerce"
@@ -56,6 +58,8 @@ export type Project = {
   featured?: boolean;
   /** Public, staging or dev URLs, where available. */
   links?: { href: string; label: string }[];
+  /** Set when the live site sends headers that block iframes, so no broken preview is offered. */
+  noEmbed?: boolean;
   /** Path under /public, e.g. "/images/projects/codexa.png". Falls back to generated artwork. */
   image?: string;
   /** Used for the generated artwork when no screenshot exists. */

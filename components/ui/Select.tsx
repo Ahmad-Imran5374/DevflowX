@@ -108,7 +108,7 @@ export function Select({ id, name, options, placeholder, defaultValue = "", inva
         onKeyDown={onKeyDown}
         className="flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-navy-950/60 px-4 py-3 text-left transition-colors hover:border-white/25 focus:border-brand-electric focus:outline-none aria-expanded:border-brand-electric aria-[invalid=true]:border-red-400"
       >
-        <span className={value ? "text-white" : "text-slate-500"}>{value || placeholder}</span>
+        <span className={value ? "text-white" : "text-slate-400"}>{value || placeholder}</span>
         <ChevronDown
           aria-hidden
           className={`size-4 shrink-0 text-brand-electric transition-transform duration-200 ${open ? "rotate-180" : ""}`}
