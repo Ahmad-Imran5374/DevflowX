@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { ConsultationCTA } from "@/components/sections/ConsultationCTA";
@@ -6,6 +7,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { PageSkeleton } from "@/components/ui/PageSkeleton";
 import { LivePreview } from "@/components/ui/LivePreview";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
 import { caseStudyProjects, getProject } from "@/data/projects";
@@ -35,7 +37,15 @@ function Block({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-export default async function CaseStudyPage({ params }: PageProps<"/case-studies/[slug]">) {
+export default function CaseStudyPage({ params }: PageProps<"/case-studies/[slug]">) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <CaseStudyPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function CaseStudyPageContent({ params }: { params: PageProps<"/case-studies/[slug]">["params"] }) {
   const { slug } = await params;
   const project = getProject(slug);
   const cs = project?.caseStudy;

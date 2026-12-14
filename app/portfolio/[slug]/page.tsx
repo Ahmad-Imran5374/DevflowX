@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Check } from "lucide-react";
 import { ConsultationCTA } from "@/components/sections/ConsultationCTA";
@@ -7,6 +8,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { PageSkeleton } from "@/components/ui/PageSkeleton";
 import { LivePreview } from "@/components/ui/LivePreview";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
 import { getProject, projects } from "@/data/projects";
@@ -28,7 +30,15 @@ export async function generateMetadata({ params }: PageProps<"/portfolio/[slug]"
   };
 }
 
-export default async function ProjectPage({ params }: PageProps<"/portfolio/[slug]">) {
+export default function ProjectPage({ params }: PageProps<"/portfolio/[slug]">) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <ProjectContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProjectContent({ params }: { params: PageProps<"/portfolio/[slug]">["params"] }) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
@@ -80,6 +90,11 @@ export default async function ProjectPage({ params }: PageProps<"/portfolio/[slu
                 ))}
               </ul>
             </div>
+            {project.slug !== "zavaro" && (
+              <p className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-slate-300">
+                This project was built during employment at Cipher Developers, and Cipher Developers owns it.
+              </p>
+            )}
             {project.status && (
               <p className="text-sm text-muted">
                 <span className="text-slate-400">Status:</span> {project.status}

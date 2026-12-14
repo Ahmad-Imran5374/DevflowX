@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { ConsultationCTA } from "@/components/sections/ConsultationCTA";
 import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
+import { PageSkeleton } from "@/components/ui/PageSkeleton";
 import { getPost, posts } from "@/data/blog";
 import { formatDate } from "@/lib/format";
 import { siteConfig } from "@/lib/site";
@@ -33,7 +35,15 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   };
 }
 
-export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
+export default function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <BlogPostPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function BlogPostPageContent({ params }: { params: PageProps<"/blog/[slug]">["params"] }) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();

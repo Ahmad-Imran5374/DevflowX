@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { ConsultationCTA } from "@/components/sections/ConsultationCTA";
@@ -7,6 +8,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { PageSkeleton } from "@/components/ui/PageSkeleton";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { projectsForService } from "@/data/projects";
@@ -29,7 +31,15 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   };
 }
 
-export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
+export default function ServicePage({ params }: PageProps<"/services/[slug]">) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <ServicePageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ServicePageContent({ params }: { params: PageProps<"/services/[slug]">["params"] }) {
   const { slug } = await params;
   const service = getService(slug);
   if (!service) notFound();
