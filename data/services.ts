@@ -73,7 +73,7 @@ export const services: Service[] = [
           "Yes. We agree how you want to manage content up front and set that up, or we can handle updates for you.",
       },
     ],
-    projectSlugs: ["kultur-tonight", "wyszukaj-dane", "dzbnb", "sudduth-reality"],
+    projectSlugs: ["sudduth-reality"],
   },
   {
     slug: "ecommerce-solutions",
@@ -111,7 +111,7 @@ export const services: Service[] = [
       {
         question: "Can you manage stock across more than one location?",
         answer:
-          "Yes. Our Joryka platform, for example, handles multi-warehouse inventory with point of sale and invoicing.",
+          "Yes. We build custom inventory, point-of-sale and invoicing systems, including multi-warehouse setups.",
       },
       {
         question: "Can you improve an existing store?",
@@ -119,7 +119,7 @@ export const services: Service[] = [
           "Usually. We review it first, then agree whether to improve what exists or rebuild the parts holding you back.",
       },
     ],
-    projectSlugs: ["zavaro", "joryka"],
+    projectSlugs: ["zavaro"],
   },
   {
     slug: "custom-software-development",
@@ -173,7 +173,7 @@ export const services: Service[] = [
         answer: "Ownership terms are agreed in the contract before work begins.",
       },
     ],
-    projectSlugs: ["joryka", "codexa", "genetic-wellness-platform", "dentment"],
+    projectSlugs: ["dentment"],
   },
   {
     slug: "ai-business-automation",
@@ -219,7 +219,7 @@ export const services: Service[] = [
           "Usually. We scope one narrow, high-value feature, integrate it behind a flag and measure it before going further.",
       },
     ],
-    projectSlugs: ["codexa", "smarthire", "ai-coach-chatbot", "genetic-wellness-platform"],
+    projectSlugs: ["ai-coach-chatbot"],
   },
   {
     slug: "digital-growth-seo",
@@ -264,7 +264,7 @@ export const services: Service[] = [
           "Technical fixes can help quickly, but search visibility generally builds over months and depends on competition.",
       },
     ],
-    projectSlugs: ["zavaro", "wyszukaj-dane"],
+    projectSlugs: ["zavaro"],
   },
 ];
 
